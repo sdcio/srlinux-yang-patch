@@ -9,6 +9,9 @@ module sdcio-srl_nokia-bgp-evpn-deviations {
   import srl_nokia-bgp-vpn {
     prefix srl_bgp-vpn;
   }
+  import srl_nokia-bgp-evpn {
+    prefix srl_bgp-evpn;
+  }
 
   organization
     "Nokia";
@@ -16,6 +19,10 @@ module sdcio-srl_nokia-bgp-evpn-deviations {
     "SDCIO schema alterations
      Web: <http://docs.sdcio.dev>";
 
+  revision 2026-12-23 {
+    description
+      "Use the prefix of srl_nokia-bgp-evpn for its nodes in the path of the deviation.";
+  }
   revision 2025-03-06 {
     description
       "Initial deviation file.";
@@ -23,7 +30,7 @@ module sdcio-srl_nokia-bgp-evpn-deviations {
       "1.0.0";
   }
 
-  deviation "/srl_nokia-netinst:network-instance/srl_nokia-netinst:protocols/srl_nokia-netinst:bgp-evpn/srl_nokia-netinst:bgp-instance/srl_nokia-netinst:id" {
+  deviation "/srl_nokia-netinst:network-instance/srl_nokia-netinst:protocols/srl_nokia-netinst:bgp-evpn/srl_bgp-evpn:bgp-instance/srl_bgp-evpn:id" {
     description
       "The original leafref is an absolute path. Which would then cover multiple network-instances, which is wrong. The id should exist in the local NI.";
     deviate replace {
